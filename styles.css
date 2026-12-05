@@ -66,3 +66,10 @@
   .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .branch > div { border-radius: 10px; padding: 10px; border: 2px solid var(--ok); }
   .branch > div.no-box { border-color: var(--no); }
+  .shots { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 16px 0; }
+  .shots figure { flex: 1 1 280px; margin: 0; }
+  .shots img { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .shots figcaption { margin-bottom: 6px; }
+  .grid.cases .card { display: flex; flex-direction: column; }
+  pre.prompt { white-space: pre-wrap; font-size: .9rem; flex: 1; }
+  button.copy { align-self: flex-start; cursor: pointer; font: inherit; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px; padding: 7px 14px; }

@@ -1,10 +1,11 @@
 // Shared menu for every page. Add new pages to this list.
 (function () {
   var pages = [
-    ["index.html", "Explainer"],
-    ["capabilities.html", "Capabilities"],
-    ["waiting.html", "⏳ Waiting?"],
-    ["https://github.com/rifaterdemsahin/browser-mcp", "GitHub"]
+    ["index.html", "🧭 Explainer"],
+    ["capabilities.html", "✨ Capabilities"],
+    ["waiting.html", "🔌 Connection"],
+    ["usecases.html", "💡 Use cases & prompts"],
+    ["https://github.com/rifaterdemsahin/browser-mcp", "🐙 GitHub"]
   ];
   var current = location.pathname.split("/").pop() || "index.html";
   var nav = document.createElement("nav");

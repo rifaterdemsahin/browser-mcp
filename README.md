@@ -75,6 +75,8 @@ claude mcp remove browsermcp -s user
 | `index.html` | Explains Browser MCP and compares it with other AI browser agents |
 | `capabilities.html` | Lists what Browser MCP can do |
 | `waiting.html` | ⏳ How to handle “Waiting for the Browser MCP server” |
+| `usecases.html` | 💡 Use cases with prompts to copy |
+| `images/` | 📸 Extension popup before and after connecting |
 | `menu.js` | Menu shared by all pages |
 | `styles.css` | Styles shared by all pages |
 | `Dockerfile` | Serves the site with nginx |

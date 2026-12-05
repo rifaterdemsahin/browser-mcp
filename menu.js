@@ -3,6 +3,7 @@
   var pages = [
     ["index.html", "Explainer"],
     ["capabilities.html", "Capabilities"],
+    ["waiting.html", "⏳ Waiting?"],
     ["https://github.com/rifaterdemsahin/browser-mcp", "GitHub"]
   ];
   var current = location.pathname.split("/").pop() || "index.html";

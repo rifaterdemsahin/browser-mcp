@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting for the Browser MCP Server</title>
+<meta name="description" content="How I handle the Browser MCP extension when it says it is waiting for the server.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="menu.js"></script>
+<main>
+
+<header>
+  <span class="tag">🛠️ How I handle it</span>
+  <h1>⏳ “Waiting for the Browser MCP server”</h1>
+  <p class="lede">The extension is installed and ready, but no server is running for it to talk to. An AI app has to start one.</p>
+</header>
+
+<h2>🗺️ Who talks to whom</h2>
+<ol class="steps" aria-label="Connection diagram">
+  <li>🤖 <strong>AI app</strong><small>Claude Code</small></li>
+  <li>🚪 <strong>MCP process</strong><small>npx @browsermcp/mcp, one per AI app</small></li>
+  <li>⚙️ <strong>Background server</strong><small>on your computer only, usually port 9010</small></li>
+  <li class="up">🧩 <strong>Chrome extension</strong><small>connects up to the server on its own</small></li>
+</ol>
+<p>The AI app starts the top three. The extension can only wait ⏳ until the server exists.</p>
+
+<h2>🔍 Why it was waiting</h2>
+<p class="sub">This is what my server log showed.</p>
+<ol class="steps">
+  <li>▶️ <strong>A health check started the server</strong><small><code>claude mcp get browsermcp</code> opened a session and closed it right away</small></li>
+  <li>🔗 <strong>The extension connected</strong><small>but it was not paired yet</small></li>
+  <li>😴 <strong>10 minutes with no session</strong><small>the server stopped itself</small></li>
+  <li>⏳ <strong>The popup says “Waiting”</strong><small>this is expected, nothing is broken</small></li>
+</ol>
+
+<h2>✅ What I do</h2>
+<ol class="steps">
+  <li>🆕 <strong>Start a new Claude Code session</strong><small>so the <code>browser</code> tool loads</small></li>
+  <li>💬 <strong>Ask: “Use Browser MCP to open example.com”</strong><small>this starts the server</small></li>
+  <li>🔢 <strong>Compare the six-digit codes</strong><small>the one Claude shows and the one in the extension popup</small></li>
+  <li>🤔 <strong>Do they match?</strong>
+    <div class="branch">
+      <div class="yes-box">👍 <strong>Yes</strong><small>click <strong>Allow</strong>, then ask Claude again</small></div>
+      <div class="no-box">✋ <strong>No</strong><small>do not click Allow</small></div>
+    </div>
+  </li>
+</ol>
+
+<h2>🧰 Still waiting?</h2>
+<div class="grid">
+  <div class="card">
+    <h3>🩺 Is the server registered?</h3>
+    <p>Run <code>claude mcp get browsermcp</code>. It should say Connected, and it also starts the server for about 10 minutes.</p>
+  </div>
+  <div class="card">
+    <h3>📜 What did the server see?</h3>
+    <p>Run <code>tail ~/.browsermcp/daemon.log</code> and look for “listening” and “Extension … connected”.</p>
+  </div>
+  <div class="card">
+    <h3>🟢 Is Node new enough?</h3>
+    <p>Run <code>node -v</code>. Browser MCP needs version 20 or later.</p>
+  </div>
+</div>
+
+<div class="callout">
+  <p>🔐 <strong>Stay safe:</strong> pairing lets the AI work in your signed-in browser. Nothing limits which local files it can upload or overwrite, so only let it browse pages you trust.</p>
+</div>
+
+<footer>
+  Based on my setup with <code>@browsermcp/mcp</code> 2.5.0 and extension 2.2.3. See <a href="capabilities.html">all capabilities</a>.
+</footer>
+
+</main>
+</body>
+</html>

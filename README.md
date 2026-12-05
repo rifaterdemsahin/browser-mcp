@@ -74,8 +74,9 @@ claude mcp remove browsermcp -s user
 | --- | --- |
 | `index.html` | Explains Browser MCP and compares it with other AI browser agents |
 | `capabilities.html` | Lists what Browser MCP can do |
-| `menu.js` | Menu shared by both pages |
-| `styles.css` | Styles shared by both pages |
+| `waiting.html` | ⏳ How to handle “Waiting for the Browser MCP server” |
+| `menu.js` | Menu shared by all pages |
+| `styles.css` | Styles shared by all pages |
 | `Dockerfile` | Serves the site with nginx |
 | `fly.toml` | Fly.io deployment settings (app `browser-mcp-explained`, region `lhr`) |
 

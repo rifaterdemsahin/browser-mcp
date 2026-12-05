@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replying to Recruiters with Browser MCP</title>
+<meta name="description" content="A documented run, and a comparison with Claude in Chrome.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="menu.js"></script>
+<main>
+
+<header>
+  <span class="tag">📋 A real run</span>
+  <h1>💼 Recruiter replies with Browser MCP</h1>
+  <p class="lede">How the run went, using first names only and leaving message text out.</p>
+</header>
+
+<h2>🗺️ The process</h2>
+<ol class="steps">
+  <li>🔌 <strong>Connect</strong><small>this session had no browser tool, so a small script talked to the same MCP server</small></li>
+  <li>🗂️ <strong>Find the tab</strong><small>listed tabs and picked the messaging tab</small></li>
+  <li>🧱 <strong>Work around a timeout</strong><small>opened the unread list in a new background tab</small></li>
+  <li>📖 <strong>Read</strong><small>opened 7 unread conversations, which marks them as read</small></li>
+  <li>✍️ <strong>Draft</strong><small>wrote replies for me to check</small></li>
+  <li>🙋 <strong>Approve</strong><small>I approved five drafts</small></li>
+</ol>
+
+<div class="callout"><p>🛡️ <strong>Send safely:</strong> check the person, check the compose box matches the draft, send one, then confirm it appears in the thread. A check of mine misfired and slow loading blocked another try; both stopped without sending.</p></div>
+
+<h2>📬 What was in the unread list</h2>
+<div class="table-wrap"><table class=""><thead><tr><th>👤 Name</th><th>Topic</th><th>Next step</th></tr></thead><tbody>
+<tr><td>Pooja</td><td>Simulation engineering role</td><td>✅ Sent</td></tr>
+<tr><td>Priya</td><td>Reliability engineering role with screening questions</td><td>✅ Sent</td></tr>
+<tr><td>Harshal</td><td>A greeting, no job described</td><td>🤷 Optional, not sent</td></tr>
+<tr><td>Justyna</td><td>Earlier role closed, keep in touch</td><td>✅ Sent</td></tr>
+<tr><td>Harshpreet</td><td>DevOps lead contract</td><td>✅ Sent</td></tr>
+<tr><td>Niveditha</td><td>Platform engineer contract</td><td>✅ Sent</td></tr>
+<tr><td>Daniel</td><td>AI platform role with technical questions</td><td>⏸️ Waiting for my answers</td></tr>
+</tbody></table></div>
+
+<p>📊 <strong>Status:</strong> read ✅ · drafted ✅ · approved ✅ · 5 replies sent ✅ · Daniel and Harshal not replied.</p>
+
+<h2>🥊 Browser MCP vs Claude in Chrome on the page</h2>
+<p class="sub">Browser MCP: this messaging run. Claude in Chrome: opening and screenshotting this website earlier the same day. I did not run Claude in Chrome on the messages, so this is not a like-for-like test.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>Step</th><th>🤖 Browser MCP</th><th>✳️ Claude in Chrome</th></tr></thead><tbody>
+<tr><td>🔌 Start</td><td>Needed pairing; tool missing from the session that added it</td><td>Tools loaded inside the session</td></tr>
+<tr><td>🗂️ Tabs</td><td>Listed my open tabs and could switch to one</td><td>Worked in a tab in its own tab group</td></tr>
+<tr><td>📖 Reading</td><td>Page text by CSS selector</td><td>Screenshots in my run</td></tr>
+<tr><td>⚡ Several steps</td><td>Command lines sent in one call</td><td>Batch of actions in one call</td></tr>
+<tr><td>🧱 Problems seen</td><td>Two timeouts on my open tab</td><td>None on my own simple site</td></tr>
+<tr><td>🧠 Model</td><td>Any MCP client’s model</td><td>Claude only</td></tr>
+</tbody></table></div>
+
+<div class="callout"><p>⚠️ <strong>Before automating a social network:</strong> check its terms about automated tools, and read every message before it is sent.</p></div>
+
+<footer>
+  Run on 5 December 2026. See <a href="inuse.html">how I watch it</a>.
+</footer>
+
+</main>
+</body>
+</html>

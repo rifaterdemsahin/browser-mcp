@@ -5,6 +5,9 @@
     ["capabilities.html", "✨ Capabilities"],
     ["waiting.html", "🔌 Connection"],
     ["usecases.html", "💡 Use cases & prompts"],
+    ["inuse.html", "👁️ In use"],
+    ["process.html", "📋 Real run"],
+    ["deepseek.html", "🐋 DeepSeek"],
     ["https://github.com/rifaterdemsahin/browser-mcp", "🐙 GitHub"]
   ];
   var current = location.pathname.split("/").pop() || "index.html";

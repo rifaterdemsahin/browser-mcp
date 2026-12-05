@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser MCP In Use</title>
+<meta name="description" content="How to watch Browser MCP while it works.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="menu.js"></script>
+<main>
+
+<header>
+  <span class="tag">👁️ In use</span>
+  <h1>🟦 When a tab says “In use”</h1>
+  <p class="lede">How I observe the AI, and what I can do on the machine meanwhile.</p>
+</header>
+
+<h2>👀 What I see</h2>
+<div class="mock" role="img" aria-label="Illustration of the extension popup: connected, AI app Claude Code, a LinkedIn messaging tab marked In use, and a Stop button">
+  <p class="mock-title">🤖 Browser MCP</p>
+  <p>🟢 Connected to the Browser MCP server</p>
+  <p class="mock-label">AI apps</p>
+  <p><span class="mock-chip">Claude Code</span></p>
+  <p class="mock-row"><span>(31) Messaging | LinkedIn</span><span>In use</span></p>
+  <p class="mock-stop">⏸️ Stop</p>
+</div>
+<p class="sub">An illustration redrawn from my popup.</p>
+<ol class="steps">
+  <li>1️⃣ <strong>Extension icon</strong><small>a small number badge showed on it</small></li>
+  <li>2️⃣ <strong>Open the popup</strong><small>it names the AI app and the tab marked “In use”</small></li>
+  <li>3️⃣ <strong>Chrome banner</strong><small>it says Browser MCP started debugging this browser</small></li>
+  <li>4️⃣ <strong>Claude Code</strong><small>the task list and command results show each step</small></li>
+</ol>
+
+<h2>🖱️ Can I keep using my Mac?</h2>
+<p>The package documentation says the AI works in <strong>background tabs</strong> of its own, and it can also switch to one of mine. It drives the tab through Chrome, so I don’t need to move the mouse for it.</p>
+<div class="table-wrap"><table class="two"><thead><tr><th>While it works</th><th>Can I?</th></tr></thead><tbody>
+<tr><td>🖱️ Move the mouse and type elsewhere</td><td>✅ Yes</td></tr>
+<tr><td>🗂️ Use other tabs and other apps</td><td>✅ Yes</td></tr>
+<tr><td>👆 Click or type in the tab marked “In use”</td><td>⚠️ Avoid it, we would be fighting over the page</td></tr>
+<tr><td>❌ Close that tab or quit Chrome</td><td>⛔ It breaks the task</td></tr>
+<tr><td>🚫 Press Cancel on the debugging banner</td><td>⛔ That cuts the AI off from the tab</td></tr>
+<tr><td>⏸️ Press Stop in the popup</td><td>🛑 Use it whenever I want it to stop</td></tr>
+</tbody></table></div>
+
+<h2>🚦 My decision diagram</h2>
+<ol class="steps">
+  <li>👀 <strong>Watch the popup</strong><small>is the right tab “In use”?</small></li>
+  <li>🤔 <strong>Is it doing what I asked?</strong><small>yes: carry on with other work</small></li>
+  <li>⏸️ <strong>No or unsure: press Stop</strong><small>then tell Claude what went wrong</small></li>
+</ol>
+
+<div class="callout"><p>🧪 <strong>What happened to me:</strong> reading my already open tab timed out twice. A new background tab on the same site worked. I don’t know the cause.</p></div>
+
+<footer>
+  Based on one run and the <code>@browsermcp/mcp</code> 2.5.0 documentation. See <a href="process.html">a real run</a>.
+</footer>
+
+</main>
+</body>
+</html>

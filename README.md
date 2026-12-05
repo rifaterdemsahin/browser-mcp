@@ -76,6 +76,9 @@ claude mcp remove browsermcp -s user
 | `capabilities.html` | Lists what Browser MCP can do |
 | `waiting.html` | ⏳ How to handle “Waiting for the Browser MCP server” |
 | `usecases.html` | 💡 Use cases with prompts to copy |
+| `inuse.html` | 👁️ How to watch it while it works |
+| `process.html` | 📋 A recruiter reply run, compared with Claude in Chrome |
+| `deepseek.html` | 🐋 How execution works and how to try DeepSeek |
 | `images/` | 📸 Extension popup before and after connecting |
 | `menu.js` | Menu shared by all pages |
 | `styles.css` | Styles shared by all pages |

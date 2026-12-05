@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Desktop Execution and DeepSeek</title>
+<meta name="description" content="How the app executes tasks and how to swap in DeepSeek.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="menu.js"></script>
+<main>
+
+<header>
+  <span class="tag">🐋 DeepSeek</span>
+  <h1>🔁 Same hands, different brain</h1>
+  <p class="lede">How Claude Desktop carries out a task, and how to try the same with DeepSeek.</p>
+</header>
+
+<h2>🧠 How Claude Desktop executes</h2>
+<ol class="steps">
+  <li>🙋 <strong>I ask</strong><small>a task in the Code tab</small></li>
+  <li>🧠 <strong>The model decides</strong><small>it replies with a tool call, it does not touch my machine</small></li>
+  <li>🛡️ <strong>The app checks</strong><small>my permission mode allows, asks or blocks</small></li>
+  <li>🛠️ <strong>The tool runs on my Mac</strong><small>shell, files, or the Browser MCP server</small></li>
+  <li>🧩 <strong>Extension drives Chrome</strong><small>click, read, type</small></li>
+  <li>🔁 <strong>The result goes back</strong><small>the model picks the next step until done</small></li>
+</ol>
+
+<h2>🔄 What changes with DeepSeek</h2>
+<div class="shots">
+  <div class="card swap">🧠 Claude model<small>Anthropic API</small></div>
+  <span aria-hidden="true">➡️</span>
+  <div class="card swap">🐋 DeepSeek model<small>api.deepseek.com/anthropic</small></div>
+</div>
+<p>The app, the tools, Browser MCP and the extension can stay. Only the “brain” is swapped.</p>
+
+<h2>✅ What I need to do</h2>
+<ol class="steps">
+  <li>🔑 <strong>Get a DeepSeek API key</strong><small>at platform.deepseek.com, and keep it out of Git</small></li>
+  <li>📦 <strong>Install Claude Code in a terminal</strong><small>npm install -g @anthropic-ai/claude-code</small></li>
+  <li>🧩 <strong>Keep Browser MCP at user scope</strong><small>already done with claude mcp add --scope user</small></li>
+  <li>⚙️ <strong>Set the variables in one terminal</strong><small>with DEEPSEEK_API_KEY already set by me</small></li>
+  <li>🧪 <strong>Test on a harmless page</strong><small>ask it to open example.com and read the title</small></li>
+</ol>
+
+<pre><code>export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+export ANTHROPIC_AUTH_TOKEN="$DEEPSEEK_API_KEY"
+export ANTHROPIC_MODEL='deepseek-flash[1m]'
+export ANTHROPIC_DEFAULT_OPUS_MODEL='deepseek-flash[1m]'
+export ANTHROPIC_DEFAULT_SONNET_MODEL='deepseek-flash[1m]'
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-flash
+export CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash
+export CLAUDE_CODE_EFFORT_LEVEL=max
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432
+claude</code></pre>
+<p>These values come from <a href="https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code" target="_blank" rel="noopener">DeepSeek’s Claude Code guide</a>. The variables only affect that terminal. DeepSeek also says Claude Desktop’s developer mode can point at its address and key, but those pages don’t list the settings screens.</p>
+
+<h2>⚠️ Limits</h2>
+<div class="grid">
+  <div class="card"><h3>🖼️ Screenshots</h3><p>DeepSeek says <code>deepseek-flash</code> accepts images in tool results. <code>deepseek-v4-pro</code> does not.</p></div>
+  <div class="card"><h3>🔌 MCP</h3><p>Its API ignores the <code>mcp_servers</code> field. Browser MCP runs locally and its tool should arrive as an ordinary tool, but I have not tested this.</p></div>
+  <div class="card"><h3>🔐 Privacy</h3><p>Whatever the AI reads, including private messages, goes to DeepSeek’s servers.</p></div>
+  <div class="card"><h3>🎯 Quality</h3><p>I have not compared how well DeepSeek completes these tasks.</p></div>
+</div>
+
+<footer>
+  Checked against DeepSeek’s API documentation on 5 December 2026. Not yet tested.
+</footer>
+
+</main>
+</body>
+</html>

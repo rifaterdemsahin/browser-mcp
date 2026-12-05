@@ -1,5 +1,7 @@
 # browser-mcp
 
+**Live site:** https://browser-mcp-explained.fly.dev/ · [Capabilities](https://browser-mcp-explained.fly.dev/capabilities.html)
+
 Setup notes for adding [Browser MCP](https://browsermcp.io) to Claude Code, plus the source of a one-page explainer about it.
 
 ## What was done
@@ -49,16 +51,16 @@ browsermcp:
 
 These steps happen in your browser and were not part of the setup above.
 
-1. Install the [Browser MCP extension](https://chromewebstore.google.com/detail/browser-mcp-let-ai-use-yo/bjfgambnhccakkhmkepdoekmckoijdlc) in Chrome.
-2. Open the tab you want the AI to control, click the extension icon and choose **Connect**.
-3. Start a new Claude Code session so the browser tools load.
+1. Install the [Browser MCP extension](https://chromewebstore.google.com/detail/bjfgambnhccakkhmkepdoekmckoijdlc) in Chrome.
+2. Start a new Claude Code session so the browser tool loads.
+3. Ask Claude to open a page. The first time, check that the six-digit code in the extension's popup matches the one Claude shows, click **Allow**, and ask again.
 
-`✔ Connected` in step 2 of the setup means Claude Code can reach the server. It does not mean a browser tab is connected.
+`✔ Connected` in step 2 of the setup means Claude Code can reach the server. It does not mean a browser is paired.
 
 ## Notes
 
 - `@latest` lets `npx` pick up a new release when the server starts. To stay on one version, replace `latest` with a version number.
-- The extension works in your real Chrome profile, with your sign-ins. Only connect tabs you are happy for the AI to control.
+- The extension works in your real Chrome profile, with your sign-ins. Nothing limits which local files the agent can upload or overwrite, so only let it browse pages you trust.
 
 ## Remove it
 
@@ -66,12 +68,15 @@ These steps happen in your browser and were not part of the setup above.
 claude mcp remove browsermcp -s user
 ```
 
-## Explainer page
+## Website
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Explains Browser MCP and compares it with other AI browser agents |
-| `Dockerfile` | Serves the page with nginx |
+| `capabilities.html` | Lists what Browser MCP can do |
+| `menu.js` | Menu shared by both pages |
+| `styles.css` | Styles shared by both pages |
+| `Dockerfile` | Serves the site with nginx |
 | `fly.toml` | Fly.io deployment settings (app `browser-mcp-explained`, region `lhr`) |
 
 To deploy it:

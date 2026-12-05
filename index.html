@@ -5,62 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Browser MCP &amp; AI Browser Agents — Explained</title>
 <meta name="description" content="What Browser MCP is, how it compares to Claude in Chrome, Gemini in Chrome, Perplexity Comet, Browser Use and the DeepSeek options.">
-<style>
-  :root {
-    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #5f5e58; --line: #e4e1d8;
-    --card: #ffffff; --accent: #c2581f; --accent-soft: #f6e7dc;
-    --ok: #2f7d4a; --no: #a23b3b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #161614; --fg: #ecebe6; --muted: #a3a199; --line: #2e2d29;
-      --card: #1e1e1b; --accent: #e88a52; --accent-soft: #3a2a1f;
-      --ok: #6cc08a; --no: #e07a7a;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  main { max-width: 980px; margin: 0 auto; padding: 48px 20px 80px; }
-  header h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
-  header p.lede { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 60ch; }
-  .tag { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-         color: var(--accent); margin-bottom: 10px; }
-  h2 { font-size: 1.45rem; margin: 56px 0 6px; letter-spacing: -0.01em; }
-  h2 + p.sub { color: var(--muted); margin: 0 0 20px; }
-  h3 { margin: 0 0 6px; font-size: 1.05rem; }
-  a { color: var(--accent); }
-  code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
-  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
-  pre code { background: none; padding: 0; }
-  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-  .card a.link { display: inline-block; margin-top: 10px; font-size: .9rem; font-weight: 600; text-decoration: none; }
-  .card a.link:hover { text-decoration: underline; }
-  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 8px; }
-  .flow .node { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: .95rem; }
-  .flow .node small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
-  .flow .arrow { color: var(--muted); font-size: 1.2rem; }
-  ul.tools { columns: 2; column-gap: 28px; padding-left: 18px; margin: 10px 0 0; }
-  ul.tools li { break-inside: avoid; margin-bottom: 6px; }
-  @media (max-width: 640px) { ul.tools { columns: 1; } }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .92rem; }
-  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
-  tr:last-child td { border-bottom: none; }
-  td:first-child { font-weight: 600; white-space: nowrap; }
-  .yes { color: var(--ok); font-weight: 600; }
-  .no { color: var(--no); font-weight: 600; }
-  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 20px 0; }
-  .callout p { margin: 0; }
-  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<script src="menu.js"></script>
 <main>
 
 <header>
@@ -91,7 +39,7 @@
   </div>
   <div class="card">
     <h3>This repository</h3>
-    <p>The source for this page: <code>index.html</code>, plus the Dockerfile and <code>fly.toml</code> that deploy it to Fly.io.</p>
+    <p>The source for this site: <code>index.html</code>, plus the Dockerfile and <code>fly.toml</code> that deploy it to Fly.io.</p>
     <a class="link" href="https://github.com/rifaterdemsahin/browser-mcp" target="_blank" rel="noopener">GitHub →</a>
   </div>
   <div class="card">
@@ -124,22 +72,9 @@
     }
   }
 }</code></pre>
-<p>For Claude Code, run this one-liner instead: <code>claude mcp add browsermcp -- npx @browsermcp/mcp@latest</code>. Then open the extension and click <strong>Connect</strong> on the tab you want the AI to use.</p>
+<p>For Claude Code, run this one-liner instead: <code>claude mcp add browsermcp -- npx @browsermcp/mcp@latest</code>. Then ask the AI to open a page. The first time, check that the six-digit code in the extension's popup matches the one the AI shows, and click <strong>Allow</strong>.</p>
 
-<p><strong>Tools it gives the AI:</strong></p>
-<ul class="tools">
-  <li><code>navigate</code>: open a URL</li>
-  <li><code>go_back</code> / <code>go_forward</code>: move through history</li>
-  <li><code>snapshot</code>: read the page's accessibility tree</li>
-  <li><code>click</code>: click an element</li>
-  <li><code>type</code>: type into a field</li>
-  <li><code>hover</code>: hover over an element</li>
-  <li><code>select_option</code>: pick from a dropdown</li>
-  <li><code>press_key</code>: send a keyboard key</li>
-  <li><code>wait</code>: pause for a number of seconds</li>
-  <li><code>screenshot</code>: capture the tab</li>
-  <li><code>get_console_logs</code>: read the console output</li>
-</ul>
+<p>The server gives the AI one <code>browser</code> tool that takes command lines such as <code>goto</code>, <code>snapshot</code>, <code>click</code> and <code>fill</code>. See <a href="capabilities.html">all capabilities</a>.</p>
 
 <div class="callout">
   <p><strong>Browser MCP vs Claude in Chrome:</strong> Browser MCP works with any model. Whichever MCP client you use supplies the model, and the extension just carries out the actions. Claude in Chrome only works with Claude, but it can plan on its own from the side panel and hand its results to Claude Code and Cowork.</p>

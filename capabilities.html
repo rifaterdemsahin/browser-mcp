@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser MCP Capabilities</title>
+<meta name="description" content="The commands Browser MCP gives an AI app for working in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script src="menu.js"></script>
+<main>
+
+<header>
+  <span class="tag">Capabilities · @browsermcp/mcp 2.5.0</span>
+  <h1>What Browser MCP can do</h1>
+  <p class="lede">The server gives your AI app one <code>browser</code> tool that takes these commands. Read the <a href="index.html">explainer and comparison</a> for the bigger picture.</p>
+</header>
+
+<h2>Navigate and manage tabs</h2>
+<div class="table-wrap">
+<table class="two">
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>goto</code></td><td>Open a URL. The first one opens in a new background tab of the agent's own</td></tr>
+    <tr><td><code>tab</code></td><td>List, open, select and close tabs</td></tr>
+    <tr><td><code>browser</code></td><td>List connected Chrome profiles and choose one (shown when several are connected)</td></tr>
+  </tbody>
+</table>
+</div>
+<h2>Read the page</h2>
+<div class="table-wrap">
+<table class="two">
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>snapshot</code></td><td>Print the accessibility tree, with references to act on</td></tr>
+    <tr><td><code>find</code></td><td>Find the snapshot lines that contain some text</td></tr>
+    <tr><td><code>get</code></td><td>Get text, a field value, an attribute, an element count, the URL or the title</td></tr>
+  </tbody>
+</table>
+</div>
+<h2>Act on the page</h2>
+<div class="table-wrap">
+<table class="two">
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>click</code></td><td>Click an element, including double and right clicks</td></tr>
+    <tr><td><code>hover</code></td><td>Move the mouse over an element</td></tr>
+    <tr><td><code>drag</code></td><td>Drag one element onto another</td></tr>
+    <tr><td><code>scroll</code></td><td>Scroll the page or a scrollable area</td></tr>
+    <tr><td><code>fill</code></td><td>Replace the value of a field, optionally submitting it</td></tr>
+    <tr><td><code>type</code></td><td>Type into the focused element</td></tr>
+    <tr><td><code>press</code></td><td>Press a key or key combination</td></tr>
+    <tr><td><code>select</code></td><td>Choose options in a dropdown</td></tr>
+    <tr><td><code>check / uncheck</code></td><td>Set a checkbox, radio button or switch</td></tr>
+    <tr><td><code>upload</code></td><td>Attach local files to a file input</td></tr>
+    <tr><td><code>dialog</code></td><td>Accept or dismiss an alert, confirm or prompt</td></tr>
+    <tr><td><code>wait</code></td><td>Wait for time, text, a URL or an element</td></tr>
+  </tbody>
+</table>
+</div>
+<h2>Capture and save</h2>
+<div class="table-wrap">
+<table class="two">
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>screenshot</code></td><td>Capture the viewport, an element or the full page</td></tr>
+    <tr><td><code>pdf</code></td><td>Save the page as a PDF</td></tr>
+    <tr><td><code>download</code></td><td>Fetch a file as the page would, and save it</td></tr>
+  </tbody>
+</table>
+</div>
+<h2>Debug</h2>
+<div class="table-wrap">
+<table class="two">
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>console</code></td><td>Read console messages and uncaught errors</td></tr>
+    <tr><td><code>requests / request</code></td><td>List network requests and inspect one</td></tr>
+    <tr><td><code>eval</code></td><td>Run JavaScript in the page</td></tr>
+    <tr><td><code>cdp</code></td><td>Send raw Chrome DevTools Protocol commands (off unless started with <code>--caps cdp</code>)</td></tr>
+    <tr><td><code>help</code></td><td>List the commands or explain one</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>How it connects</h2>
+<ul>
+  <li>Works with Chrome, Edge or Brave, and needs Node.js 20 or later.</li>
+  <li>The AI works in your real browser profile, with your sign-ins, in tabs of its own. It can also switch to one of yours.</li>
+  <li>The first time, you pair the extension by checking a six-digit code and clicking <strong>Allow</strong>.</li>
+  <li>Up to 8 browser profiles can be connected at once.</li>
+</ul>
+
+<div class="callout">
+  <p><strong>Be careful:</strong> the package's own documentation warns that nothing limits which local files the agent can upload or overwrite. A page that manipulates the agent could use that, so only let it browse pages you trust.</p>
+</div>
+
+<footer>
+  Based on the command help and README shipped in <code>@browsermcp/mcp</code> 2.5.0. <a href="index.html">Back to the explainer</a>.
+</footer>
+
+</main>
+</body>
+</html>

@@ -80,6 +80,32 @@
   <p><strong>Browser MCP vs Claude in Chrome:</strong> Browser MCP works with any model. Whichever MCP client you use supplies the model, and the extension just carries out the actions. Claude in Chrome only works with Claude, but it can plan on its own from the side panel and hand its results to Claude Code and Cowork.</p>
 </div>
 
+<!-- ───────────────────────── Real run ───────────────────────── -->
+<h2>A real run: editing a Skool lesson with Browser MCP</h2>
+<p class="sub">How an AI app opened a lesson page at <code>skool.com/delivery-pilot-8938/classroom/2ed69230</code>, rewrote its content and clicked <strong>SAVE</strong>.</p>
+
+<p>The extension popup said <em>“Waiting for the Browser MCP server”</em> because the Chrome extension only listens; it connects on its own once a local MCP server starts. A small Node MCP client spawned the server from <code>@browsermcp/mcp</code> over stdio. The thin process started the shared daemon on <code>127.0.0.1:9010</code> (it tries 9010, 9011 and 9012) and stored its connection details in <code>~/.browsermcp/daemon.json</code>.</p>
+
+<ol>
+  <li><strong>Let the extension connect.</strong> Chrome connected to the daemon as <code>b1</code>; the first time, the extension asked for approval with a six-digit code (the daemon and the popup derive the same code from their two nonces). After clicking <strong>Allow</strong>, the extension stored the daemon's public key and the connection became <em>paired</em>.</li>
+  <li><strong>Talk MCP over stdio.</strong> The client sent <code>initialize</code>, <code>notifications/initialized</code> and <code>tools/call</code> for the server's single <code>browser</code> tool, which takes command lines in its <code>commands</code> argument.</li>
+  <li><strong>Do the edit in one session.</strong> Tabs claimed by a session are released when that session closes, so all the steps ran in one <code>browser</code> call:</li>
+</ol>
+
+<pre><code>goto https://www.skool.com/delivery-pilot-8938/classroom/2ed69230?md=b1adf196b4734b97a92625d30c69889e
+wait 4000
+snapshot -i
+click .bvhTpI
+fill .ProseMirror "🤖 Welcome to Browser MCP …"
+click getByRole('button', { name: 'SAVE' })
+wait 3000</code></pre>
+
+<p><code>snapshot -i</code> lists the interactive elements, which is how the pencil edit button was found (the icon-only button next to the lesson title). Clicking it opens Skool's TipTap/ProseMirror editor. The editor's <strong>SAVE</strong> button starts disabled until something changes, so the lesson copy was written with <code>fill .ProseMirror "…"</code>; JSON-style <code>\n</code> escapes in the quoted argument become newlines and ProseMirror turns them into paragraphs. The SAVE button then enabled, <code>click getByRole('button', { name: 'SAVE' })</code> clicked it, and Skool showed its “Page updated” toast. Reloading the page in a fresh session confirmed the new text had been saved.</p>
+
+<div class="callout">
+  <p><strong>Tip:</strong> if the SAVE button won't enable, the editor hasn't changed — Skool keeps it disabled for an unchanged page. And make sure the six-digit code in the extension popup matches the one the AI app reports before clicking <strong>Allow</strong>.</p>
+</div>
+
 <!-- ───────────────────────── Competition ───────────────────────── -->
 <h2>The competition</h2>
 <p class="sub">Where the main AI browser agents stand as of late 2026.</p>

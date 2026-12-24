@@ -40,7 +40,7 @@
   <div class="card">
     <h3>This repository</h3>
     <p>The source for this site: <code>index.html</code>, plus the Dockerfile and <code>fly.toml</code> that deploy it to Fly.io.</p>
-    <a class="link" href="https://github.com/rifaterdemsahin/browser-mcp" target="_blank" rel="noopener">GitHub →</a>
+    <a class="link" href="https://github.com/rifaterdemsahin/browsermcp" target="_blank" rel="noopener">GitHub →</a>
   </div>
   <div class="card">
     <h3>chromeTerminal</h3>
@@ -104,6 +104,41 @@ wait 3000</code></pre>
 
 <div class="callout">
   <p><strong>Tip:</strong> if the SAVE button won't enable, the editor hasn't changed — Skool keeps it disabled for an unchanged page. And make sure the six-digit code in the extension popup matches the one the AI app reports before clicking <strong>Allow</strong>.</p>
+</div>
+
+<!-- ───────────────────────── When and why ───────────────────────── -->
+<h2 id="when-and-why">When and why to use Browser MCP</h2>
+<p class="sub">The rationale for choosing Browser MCP over a vendor agent or a cloud browser: your model, your client, your real signed-in Chrome.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>Why: any model, one client</h3>
+    <p>Browser MCP is a bridge, not a model vendor. Claude Code, Cursor, VS Code, Windsurf or a custom MCP client can drive Chrome with whatever model that client uses — including DeepSeek or a local model.</p>
+  </div>
+  <div class="card">
+    <h3>Why: your real browser</h3>
+    <p>It works in your normal Chrome profile with your cookies and sign-ins, so internal dashboards, SaaS tools and classrooms need no API keys or fresh login. The extension only acts in tabs the AI claims, and you can stop or pause it from the popup.</p>
+  </div>
+  <div class="card">
+    <h3>Why: local and visible</h3>
+    <p>The extension talks to a local daemon on <code>127.0.0.1</code>; pairing needs a six-digit code and your click. Snapshots, clicks and fills happen in a browser you can watch, and the <code>browser</code> tool's command lines are easy to log and audit.</p>
+  </div>
+  <div class="card">
+    <h3>When: signed-in, repetitive work</h3>
+    <p>Use it for multi-step chores in pages you're already logged into — editing and saving a lesson, filling forms, pulling numbers from dashboards, checking a deploy, or uploading a file from <code>~/Downloads</code>. If an API or CLI exists, prefer that deterministic route.</p>
+  </div>
+  <div class="card">
+    <h3>When not: untrusted or unattended</h3>
+    <p>Don't point it at pages or accounts you can't risk: the extension acts with your signed-in session, so a malicious page can try to steer it. For headless, cloud or many parallel isolated browsers, use Browser Use, Playwright or a hosted agent instead.</p>
+  </div>
+  <div class="card">
+    <h3>When not: vendor side-panel planning</h3>
+    <p>If you want Claude in Chrome or Gemini in Chrome to plan from its own side panel, use the vendor extension. Pick Browser MCP when model choice, your own MCP client and your real profile matter more than those built-in integrations.</p>
+  </div>
+</div>
+
+<div class="callout">
+  <p><strong>Rule of thumb:</strong> Browser MCP fits best when a human is in the loop, the task is a sequence of clicks and typing in your own browser, and you want to choose the model. It fits poorly for unattended bots, untrusted pages or high-volume parallel browsing.</p>
 </div>
 
 <!-- ───────────────────────── Competition ───────────────────────── -->
@@ -188,7 +223,7 @@ wait 3000</code></pre>
 <p>Only Browser Use and the two DeepSeek-specific tools let DeepSeek actually control a browser, and of those, Browser Use is the most mature. If you already work in Claude, Claude in Chrome hands its results to Claude Code and Cowork. If you want to drive your own signed-in Chrome from any MCP client, use <strong>Browser MCP</strong>.</p>
 
 <footer>
-  These notes were compiled in December 2026 from public reviews and store listings, and AI browser tools change quickly. Source: <a href="https://github.com/rifaterdemsahin/browser-mcp">github.com/rifaterdemsahin/browser-mcp</a>.
+  These notes were compiled in December 2026 from public reviews and store listings, and AI browser tools change quickly. Source: <a href="https://github.com/rifaterdemsahin/browsermcp">github.com/rifaterdemsahin/browsermcp</a>.
 </footer>
 
 </main>

@@ -8,7 +8,7 @@
     ["inuse.html", "👁️ In use"],
     ["process.html", "📋 Real run"],
     ["deepseek.html", "🐋 DeepSeek"],
-    ["https://github.com/rifaterdemsahin/browser-mcp", "🐙 GitHub"]
+    ["https://github.com/rifaterdemsahin/browsermcp", "🐙 GitHub"]
   ];
   var current = location.pathname.split("/").pop() || "index.html";
   var nav = document.createElement("nav");
